@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Registro Operativo - Capot y Lubricantes</title>
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary: #1a6e3a;
+            --primary-dark: #0f4f2a;
+            --primary-light: #e8f5e9;
+            --bg: #f0f2f5;
+            --card: #ffffff;
+            --text: #1a1a2e;
+            --muted: #6c757d;
+            --border: #dee2e6;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --radius: 16px;
+            --transition: all 0.2s ease;
+        }
+
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 1.2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.2rem;
+        }
+
+        .header-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+        }
+
+        /* ===== MAIN ===== */
+        .container {
+            max-width: 1280px;
+            margin: 1.5rem auto;
+            padding: 0 1.5rem 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ===== FORM ===== */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            color: var(--text);
+        }
+
+        .form-label .required {
+            color: #dc3545;
+            margin-left: 2px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: white;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26, 110, 58, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: #adb5bd;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236c757d' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        .form-hint {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 0.3rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* ===== CHOICE GRID ===== */
+        .choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-top: 0.3rem;
+        }
+
+        .choice-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: #fafbfc;
+            font-weight: 500;
+            font-size: 0.9rem;
+            user-select: none;
+        }
+
+        .choice-item:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .choice-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .choice-item:has(input:checked) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.4rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* ===== QUICK ACTIONS ===== */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .quick-actions .btn {
+            padding: 0.9rem;
+            font-size: 0.95rem;
+        }
+
+        /* ===== KPI ===== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-item {
+            background: var(--primary-light);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #c3e6cb;
+        }
+
+        .kpi-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .kpi-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-top: 0.2rem;
+        }
+
+        /* ===== FILTERS ===== */
+        .filters {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .filters .form-label {
+            font-size: 0.75rem;
+            margin-bottom: 0.2rem;
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrapper {
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            max-height: 380px;
+            background: white;
+        }
+
+        .table-wrapper::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .table-wrapper::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .table-wrapper::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 0.7rem 0.8rem;
+            text-align: left;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--muted);
+            font-weight: 700;
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        td {
+            padding: 0.7rem 0.8rem;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: #fafbfc;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            padding: 2rem;
+        }
+
+        /* ===== PILLS ===== */
+        .pill {
+            display: inline-block;
+            padding: 0.15rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .pill-yes {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .pill-no {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* ===== TAGS ===== */
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.3rem 0.7rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .tag-remove {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0 0.2rem;
+            line-height: 1;
+            transition: var(--transition);
+        }
+
+        .tag-remove:hover {
+            transform: scale(1.2);
+        }
+
+        /* ===== CONFIG ===== */
+        .config-section {
+            margin-top: 1.5rem;
+            border-top: 2px dashed var(--border);
+            padding-top: 1.5rem;
+        }
+
+        .config-block {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 0.8rem;
+        }
+
+        .config-block .form-row {
+            grid-template-columns: 1fr auto;
+        }
+
+        /* ===== UTILITY ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+
+        .last-saved {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: none;
+            border: 1px solid #c3e6cb;
+        }
+
+        .last-saved.show {
+            display: block;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .header-title {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 0 1rem 1.5rem;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .config-block .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group .btn {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            .header,
+            .form-card,
+            .filters,
+            .btn-group,
+            .config-section,
+            .quick-actions,
+            .last-saved {
+                display: none !important;
+            }
+
+            .container {
+                padding: 0;
+            }
+
+            .grid {
+                display: block;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+
+            .table-wrapper {
+                max-height: none;
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <h1 class="header-title">🚗 Registro Operativo</h1>
+                <p class="header-subtitle">Capot y Lubricantes · Carga individual por atención</p>
+            </div>
+            <div class="header-badge" id="todayBadge">📅 Cargando...</div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="container">
+        <div class="grid">
+
+            <!-- ===== FORM CARD ===== -->
+            <section class="card form-card">
+                <h2 class="card-title">Cargar Atención</h2>
+
+                <form id="recordForm">
+                    <!-- Fecha -->
+                    <div class="form-group">
+                        <label class="form-label" for="fecha">Fecha de operación <span class="required">*</span></label>
+                        <input type="date" class="form-control" id="fecha" required />
+                    </div>
+
+                    <!-- Experto -->
+                    <div class="form-group">
+                        <label class="form-label" for="colaborador">Experto <span class="required">*</span></label>
+                        <select class="form-control" id="colaborador" required></select>
+                        <div class="form-hint">Selecciona el experto que realizó la atención.</div>
+                    </div>
+
+                    <hr style="border: none; border-top: 2px dashed var(--border); margin: 1.2rem 0;" />
+
+                    <!-- Actividad -->
+                    <p style="font-weight: 700; font-size: 0.95rem; color: var(--primary-dark); margin-bottom: 0.8rem;">
+                        ⚙️ Actividad realizada en esta atención
+                    </p>
+
+                    <!-- Capot -->
+                    <div class="form-group">
+                        <span class="form-label">¿Levantó capot?</span>
+                        <div class="choice-grid">
+                            <label class="choice-item">
+                                <input type="radio" name="capot" value="si" />
+                                Sí, levantó capot
+                            </label>
+                            <label class="choice-item">
+                                <input type="radio" name="capot" value="no" checked />
+                                No levantó capot
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Lubricante -->
+                    <div class="form-group">
+                        <span class="form-label">¿Vendió lubricante?</span>
+                        <div class="choice-grid">
+                            <label class="choice-item">
+                                <input type="radio" name="lubricante" value="si" />
+                                Sí, vendió
+                            </label>
+                            <label class="choice-item">
+                                <input type="radio" name="lubricante" value="no" checked />
+                                No vendió
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Producto (condicional) -->
+                    <div class="form-group hidden" id="productBox">
+                        <label class="form-label" for="producto">Producto vendido <span class="required">*</span></label>
+                        <select class="form-control" id="producto"></select>
+                    </div>
+
+                    <!-- Observaciones -->
+                    <div class="form-group">
+                        <label class="form-label" for="observaciones">Observaciones</label>
+                        <textarea class="form-control" id="observaciones" placeholder="Ej.: se recomendó revisión, bajo nivel de aceite, cliente no aceptó producto..."></textarea>
+                        <div class="form-hint">Opcional.</div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <button type="submit" class="btn btn-primary btn-block">💾 Guardar atención</button>
+                        <button type="button" class="btn btn-outline btn-block" id="newClean">🔄 Nueva atención</button>
+                    </div>
+
+                    <!-- Shortcuts -->
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-success btn-sm" id="sameExpertCapot">⬆️ Mismo experto + capot</button>
+                        <button type="button" class="btn btn-success btn-sm" id="sameExpertLub">⬆️ Mismo experto + lubricante</button>
+                    </div>
+
+                    <div class="last-saved" id="lastSaved"></div>
+                </form>
+
+                <!-- ===== CONFIG ===== -->
+                <div class="config-section">
+                    <h3 style="font-size: 1rem; color: var(--primary-dark);">⚙️ Administrar</h3>
+
+                    <!-- Expertos -->
+                    <div class="config-block">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">👤 Expertos</h4>
+                        <div class="form-row">
+                            <div>
+                                <input type="text" class="form-control" id="newExpert" placeholder="Nombre del experto" />
+                            </div>
+                            <button type="button" class="btn btn-primary" id="addExpert">Agregar</button>
+                        </div>
+                        <div class="form-hint">Para modificar un nombre, elimínalo y vuelve a cargarlo.</div>
+                        <div class="tag-list" id="expertList"></div>
+                    </div>
+
+                    <!-- Productos -->
+                    <div class="config-block">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">🛢️ Productos</h4>
+                        <div class="form-row">
+                            <div>
+                                <input type="text" class="form-control" id="newProduct" placeholder="Ej.: Helix x 1" />
+                            </div>
+                            <button type="button" class="btn btn-primary" id="addProduct">Agregar</button>
+                        </div>
+                        <div class="form-hint">Los productos aparecerán al registrar una venta.</div>
+                        <div class="tag-list" id="productList"></div>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.8rem; color: var(--muted); margin-top: 1.5rem; line-height: 1.4;">
+                    💡 Cada registro representa una atención individual. Ejemplo: si un experto levanta 5 capots en un turno,
+                    debe cargar 5 registros separados.
+                </p>
+            </section>
+
+            <!-- ===== DASHBOARD CARD ===== -->
+            <section class="card">
+                <h2 class="card-title">📊 Resumen y Consulta</h2>
+
+                <!-- KPIs -->
+                <div class="kpi-grid">
+                    <div class="kpi-item">
+                        <div class="kpi-label">Atenciones</div>
+                        <div class="kpi-value" id="kpiAtenciones">0</div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-label">Capot</div>
+                        <div class="kpi-value" id="kpiCapot">0</div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-label">Ventas</div>
+                        <div class="kpi-value" id="kpiVentas">0</div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-label">Expertos activos</div>
+                        <div class="kpi-value" id="kpiExpertos">0</div>
+                    </div>
+                </div>
+
+                <!-- Filtros -->
+                <div class="filters">
+                    <div class="form-group">
+                        <label class="form-label" for="filterFecha">📅 Filtrar por fecha</label>
+                        <input type="date" class="form-control" id="filterFecha" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="filterColaborador">👤 Filtrar por experto</label>
+                        <select class="form-control" id="filterColaborador"></select>
+                    </div>
+                </div>
+
+                <!-- Acciones -->
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline btn-sm" id="todayFilter">📅 Hoy</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="clearFilters">🧹 Limpiar filtros</button>
+                    <button type="button" class="btn btn-success btn-sm" id="exportCsv">📤 Exportar CSV</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="printReport">🖨️ Imprimir</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="deleteAll">🗑️ Borrar todo</button>
+                </div>
+
+                <!-- Resumen por experto -->
+                <h3 style="font-size: 0.95rem; margin: 1.2rem 0 0.6rem; color: var(--primary-dark);">
+                    📋 Resumen por experto
+                </h3>
+                <div class="table-wrapper" style="max-height: 240px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Experto</th>
+                                <th>Atenciones</th>
+                                <th>Capot</th>
+                                <th>Ventas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summaryBody">
+                            <tr><td colspan="4" class="empty-state">Sin datos para resumir</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Detalle -->
+                <h3 style="font-size: 0.95rem; margin: 1.2rem 0 0.6rem; color: var(--primary-dark);">
+                    📋 Detalle de registros
+                </h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Experto</th>
+                                <th>Capot</th>
+                                <th>Venta</th>
+                                <th>Producto</th>
+                                <th>Observaciones</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsBody">
+                            <tr><td colspan="7" class="empty-state">Sin registros cargados</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // ============================================================
+        //  CONFIGURACIÓN
+        // ============================================================
+        const STORAGE = {
+            RECORDS: 'peta_registro_v5',
+            EXPERTS: 'peta_expertos_v5',
+            PRODUCTS: 'peta_productos_v5'
+        };
+
+        const DEFAULTS = {
+            EXPERTS: ['Máximo', 'Mauro', 'Claudio', 'Julián', 'Gustavo', 'Fabián', 'Matías', 'Guillermo', 'Jorge'],
+            PRODUCTS: ['Helix x 1', 'Helix x 4', 'Helix x 20', 'Rimula x 1', 'Rimula x 4', 'Rimula x 20', 'Otros lubricantes']
+        };
+
+        // ============================================================
+        //  UTILIDADES
+        // ============================================================
+        const $ = id => document.getElementById(id);
+        const $$ = sel => document.querySelectorAll(sel);
+
+        const today = () => {
+            const d = new Date();
+            const tz = d.getTimezoneOffset() * 60000;
+            return new Date(d - tz).toISOString().slice(0, 10);
+        };
+
+        const formatDate = iso => {
+            if (!iso) return '';
+            const [y, m, d] = iso.split('-');
+            return `${d}/${m}/${y}`;
+        };
+
+        const escapeHtml = str => {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return String(str ?? '').replace(/[&<>"']/g, m => map[m]);
+        };
+
+        const escapeAttr = str => String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+        const getJSON = (key, fallback) => {
+            try {
+                const val = JSON.parse(localStorage.getItem(key));
+                return Array.isArray(val) ? val : fallback;
+            } catch {
+                return fallback;
+            }
+        };
+
+        const setJSON = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+        const generateId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36);
+
+        // ============================================================
+        //  DATA ACCESS
+        // ============================================================
+        const getRecords = () => getJSON(STORAGE.RECORDS, []);
+        const saveRecords = records => setJSON(STORAGE.RECORDS, records);
+
+        const getExperts = () => {
+            let list = getJSON(STORAGE.EXPERTS, null);
+            if (!list || list.length === 0) {
+                list = [...DEFAULTS.EXPERTS];
+                setJSON(STORAGE.EXPERTS, list);
+            }
+            return list;
+        };
+
+        const getProducts = () => {
+            let list = getJSON(STORAGE.PRODUCTS, null);
+            if (!list || list.length === 0) {
+                list = [...DEFAULTS.PRODUCTS];
+                setJSON(STORAGE.PRODUCTS, list);
+            }
+            return list;
+        };
+
+        // ============================================================
+        //  RENDER: SELECTS
+        // ============================================================
+        function renderSelects() {
+            const experts = getExperts();
+            const products = getProducts();
+
+            // Colaborador (form)
+            const currentExpert = $('colaborador').value;
+            $('colaborador').innerHTML = '<option value="">Seleccionar experto</option>' +
+                experts.map(e => `<option>${escapeHtml(e)}</option>`).join('');
+            if (experts.includes(currentExpert)) $('colaborador').value = currentExpert;
+
+            // Filtro colaborador
+            const currentFilter = $('filterColaborador').value;
+            $('filterColaborador').innerHTML = '<option value="">Todos</option>' +
+                experts.map(e => `<option>${escapeHtml(e)}</option>`).join('');
+            if (experts.includes(currentFilter)) $('filterColaborador').value = currentFilter;
+
+            // Producto
+            const currentProduct = $('producto').value;
+            $('producto').innerHTML = '<option value="">Seleccionar producto</option>' +
+                products.map(p => `<option>${escapeHtml(p)}</option>`).join('');
+            if (products.includes(currentProduct)) $('producto').value = currentProduct;
+
+            // Tags
+            $('expertList').innerHTML = experts.map(e =>
+                `<span class="tag">${escapeHtml(e)} <button class="tag-remove" onclick="removeExpert('${escapeAttr(e)}')">×</button></span>`
+            ).join('');
+
+            $('productList').innerHTML = products.map(p =>
+                `<span class="tag">${escapeHtml(p)} <button class="tag-remove" onclick="removeProduct('${escapeAttr(p)}')">×</button></span>`
+            ).join('');
+        }
+
+        // ============================================================
+        //  RENDER: DATA
+        // ============================================================
+        function getFilteredRecords() {
+            const records = getRecords();
+            const fFecha = $('filterFecha').value;
+            const fColaborador = $('filterColaborador').value;
+
+            return records
+                .filter(r => {
+                    const okFecha = !fFecha || r.fecha === fFecha;
+                    const okColaborador = !fColaborador || r.colaborador === fColaborador;
+                    return okFecha && okColaborador;
+                })
+                .sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || (b.createdAt || '').localeCompare(a
+                .createdAt || ''));
+        }
+
+        function render() {
+            const filtered = getFilteredRecords();
+
+            // KPIs
+            $('kpiAtenciones').textContent = filtered.length;
+            $('kpiCapot').textContent = filtered.filter(r => r.capot).length;
+            $('kpiVentas').textContent = filtered.filter(r => r.lubricante).length;
+            $('kpiExpertos').textContent = new Set(filtered.map(r => r.colaborador).filter(Boolean)).size;
+
+            renderSummary(filtered);
+            renderRecords(filtered);
+        }
+
+        function renderSummary(records) {
+            if (records.length === 0) {
+                $('summaryBody').innerHTML = `<tr><td colspan="4" class="empty-state">Sin datos para resumir</td></tr>`;
+                return;
+            }
+
+            const map = {};
+            records.forEach(r => {
+                if (!map[r.colaborador]) {
+                    map[r.colaborador] = { colaborador: r.colaborador, atenciones: 0, capot: 0, ventas: 0 };
+                }
+                map[r.colaborador].atenciones++;
+                if (r.capot) map[r.colaborador].capot++;
+                if (r.lubricante) map[r.colaborador].ventas++;
+            });
+
+            const rows = Object.values(map).sort((a, b) => b.atenciones - a.atenciones || a.colaborador.localeCompare(b
+                .colaborador));
+
+            const total = rows.reduce((acc, r) => {
+                acc.atenciones += r.atenciones;
+                acc.capot += r.capot;
+                acc.ventas += r.ventas;
+                return acc;
+            }, { atenciones: 0, capot: 0, ventas: 0 });
+
+            $('summaryBody').innerHTML = rows.map(r =>
+                `<tr>
+                    <td><strong>${escapeHtml(r.colaborador)}</strong></td>
+                    <td>${r.atenciones}</td>
+                    <td>${r.capot}</td>
+                    <td>${r.ventas}</td>
+                </tr>`
+            ).join('') +
+                `<tr style="font-weight: 700; border-top: 2px solid var(--border);">
+                    <td>Total</td>
+                    <td>${total.atenciones}</td>
+                    <td>${total.capot}</td>
+                    <td>${total.ventas}</td>
+                </tr>`;
+        }
+
+        function renderRecords(records) {
+            if (records.length === 0) {
+                $('recordsBody').innerHTML = `<tr><td colspan="7" class="empty-state">Sin registros cargados</td></tr>`;
+                return;
+            }
+
+            $('recordsBody').innerHTML = records.map(r =>
+                `<tr>
+                    <td>${formatDate(r.fecha)}</td>
+                    <td><strong>${escapeHtml(r.colaborador)}</strong></td>
+                    <td>${pill(r.capot)}</td>
+                    <td>${pill(r.lubricante)}</td>
+                    <td>${escapeHtml(r.producto || '-')}</td>
+                    <td>${escapeHtml(r.observaciones || '')}</td>
+                    <td><button class="btn btn-danger btn-sm" onclick="deleteRecord('${r.id}')">✕</button></td>
+                </tr>`
+            ).join('');
+        }
+
+        function pill(value) {
+            return value ?
+                `<span class="pill pill-yes">Sí</span>` :
+                `<span class="pill pill-no">No</span>`;
+        }
+
+        // ============================================================
+        //  CRUD OPERATIONS
+        // ============================================================
+        window.deleteRecord = function(id) {
+            if (!confirm('¿Borrar este registro?')) return;
+            const records = getRecords().filter(r => r.id !== id);
+            saveRecords(records);
+            render();
+        };
+
+        window.removeExpert = function(name) {
+            const records = getRecords();
+            const hasRecords = records.some(r => r.colaborador === name);
+            if (hasRecords && !confirm(`Este experto tiene ${records.filter(r => r.colaborador === name).length} registros. ¿Eliminarlo de la lista? Los registros se mantienen.`)) {
+                return;
+            }
+            const experts = getExperts().filter(e => e !== name);
+            setJSON(STORAGE.EXPERTS, experts);
+            renderSelects();
+            render();
+        };
+
+        window.removeProduct = function(name) {
+            const records = getRecords();
+            const hasRecords = records.some(r => r.producto === name);
+            if (hasRecords && !confirm(`Este producto tiene ${records.filter(r => r.producto === name).length} registros. ¿Eliminarlo de la lista? Los registros se mantienen.`)) {
+                return;
+            }
+            const products = getProducts().filter(p => p !== name);
+            setJSON(STORAGE.PRODUCTS, products);
+            renderSelects();
+            render();
+        };
+
+        // ============================================================
+        //  FORM OPERATIONS
+        // ============================================================
+        function getFormData() {
+            const capot = document.querySelector('input[name="capot"]:checked');
+            const lubricante = document.querySelector('input[name="lubricante"]:checked');
+            const vendido = lubricante && lubricante.value === 'si';
+
+            return {
+                id: generateId(),
+                createdAt: new Date().toISOString(),
+                fecha: $('fecha').value,
+                colaborador: $('colaborador').value,
+                capot: capot ? capot.value === 'si' : false,
+                lubricante: vendido,
+                producto: vendido ? $('producto').value : '',
+                observaciones: $('observaciones').value.trim()
+            };
+        }
+
+        function resetForm(keepExpert = true) {
+            const expert = $('colaborador').value;
+            document.querySelector('input[name="capot"][value="no"]').checked = true;
+            document.querySelector('input[name="lubricante"][value="no"]').checked = true;
+            $('fecha').value = today();
+            $('observaciones').value = '';
+            $('producto').value = '';
+            $('productBox').classList.add('hidden');
+            if (keepExpert) $('colaborador').value = expert;
+            $('lastSaved').classList.remove('show');
+        }
+
+        function saveOperation(data = null) {
+            const record = data || getFormData();
+
+            if (!record.fecha || !record.colaborador) {
+                alert('Completá fecha y experto.');
+                return false;
+            }
+
+            if (record.lubricante && !record.producto) {
+                alert('Seleccioná el producto vendido.');
+                return false;
+            }
+
+            const records = getRecords();
+            records.push(record);
+            saveRecords(records);
+
+            const saved = $('lastSaved');
+            saved.innerHTML = `✅ Registro guardado: <strong>${escapeHtml(record.colaborador)}</strong> · Capot: <strong>${record.capot ? 'Sí' : 'No'}</strong> · Venta: <strong>${record.lubricante ? 'Sí' : 'No'}</strong>`;
+            saved.classList.add('show');
+
+            resetForm(true);
+            render();
+            return true;
+        }
+
+        function addItem(type) {
+            const inputId = type === 'expert' ? 'newExpert' : 'newProduct';
+            const storageKey = type === 'expert' ? STORAGE.EXPERTS : STORAGE.PRODUCTS;
+            const getter = type === 'expert' ? getExperts : getProducts;
+            const label = type === 'expert' ? 'experto' : 'producto';
+
+            const value = String($(inputId).value).trim().replace(/\s+/g, ' ');
+            if (!value) {
+                alert(`Ingresá un ${label}.`);
+                return;
+            }
+
+            const list = getter();
+            if (list.some(x => x.toLowerCase() === value.toLowerCase())) {
+                alert(`Ese ${label} ya está cargado.`);
+                return;
+            }
+
+            list.push(value);
+            list.sort((a, b) => a.localeCompare(b));
+            setJSON(storageKey, list);
+            $(inputId).value = '';
+            renderSelects();
+            render();
+        }
+
+        // ============================================================
+        //  EXPORT
+        // ============================================================
+        function exportCSV() {
+            const records = getFilteredRecords();
+            if (records.length === 0) {
+                alert('No hay registros para exportar.');
+                return;
+            }
+
+            const headers = ['Fecha', 'Experto', 'Levantó capot', 'Vendió lubricante', 'Producto', 'Observaciones'];
+            const rows = records.map(r => [
+                formatDate(r.fecha),
+                r.colaborador,
+                r.capot ? 'Sí' : 'No',
+                r.lubricante ? 'Sí' : 'No',
+                r.producto || '',
+                r.observaciones || ''
+            ]);
+
+            const csv = [headers, ...rows]
+                .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(';'))
+                .join('\n');
+
+            const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `registro_capot_${today()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ============================================================
+        //  EVENT LISTENERS
+        // ============================================================
+        // Form submit
+        $('recordForm').addEventListener('submit', e => {
+            e.preventDefault();
+            saveOperation();
+        });
+
+        // New clean
+        $('newClean').addEventListener('click', () => resetForm(false));
+
+        // Same expert + capot
+        $('sameExpertCapot').addEventListener('click', () => {
+            const expert = $('colaborador').value;
+            if (!expert) { alert('Seleccioná un experto.'); return; }
+            saveOperation({
+                id: generateId(),
+                createdAt: new Date().toISOString(),
+                fecha: $('fecha').value || today(),
+                colaborador: expert,
+                capot: true,
+                lubricante: false,
+                producto: '',
+                observaciones: ''
+            });
+        });
+
+        // Same expert + lubricante
+        $('sameExpertLub').addEventListener('click', () => {
+            const expert = $('colaborador').value;
+            if (!expert) { alert('Seleccioná un experto.'); return; }
+            document.querySelector('input[name="lubricante"][value="si"]').checked = true;
+            $('productBox').classList.remove('hidden');
+            if (!$('producto').value) {
+                alert('Seleccioná el producto vendido y luego presioná "Guardar atención".');
+                return;
+            }
+            saveOperation();
+        });
+
+        // Add expert/product
+        $('addExpert').addEventListener('click', () => addItem('expert'));
+        $('addProduct').addEventListener('click', () => addItem('product'));
+
+        // Enter key for inputs
+        $('newExpert').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault();
+                addItem('expert'); } });
+        $('newProduct').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault();
+                addItem('product'); } });
+
+        // Show/hide product selector
+        document.querySelectorAll('input[name="lubricante"]').forEach(el => {
+            el.addEventListener('change', () => {
+                const visible = document.querySelector('input[name="lubricante"][value="si"]').checked;
+                $('productBox').classList.toggle('hidden', !visible);
+                if (!visible) $('producto').value = '';
+            });
+        });
+
+        // Filters
+        $('filterFecha').addEventListener('input', render);
+        $('filterColaborador').addEventListener('change', render);
+
+        // Filter buttons
+        $('todayFilter').addEventListener('click', () => {
+            $('filterFecha').value = today();
+            render();
+        });
+
+        $('clearFilters').addEventListener('click', () => {
+            $('filterFecha').value = '';
+            $('filterColaborador').value = '';
+            render();
+        });
+
+        // Export
+        $('exportCsv').addEventListener('click', exportCSV);
+
+        // Print
+        $('printReport').addEventListener('click', () => window.print());
+
+        // Delete all
+        $('deleteAll').addEventListener('click', () => {
+            if (!confirm('¿Seguro que querés borrar TODOS los registros guardados?')) return;
+            localStorage.removeItem(STORAGE.RECORDS);
+            render();
+        });
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        function init() {
+            $('fecha').value = today();
+            $('filterFecha').value = today();
+            $('todayBadge').textContent = `📅 ${formatDate(today())}`;
+            renderSelects();
+            render();
+        }
+
+        init();
+    </script>
+</body>
+</html>

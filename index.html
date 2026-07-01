@@ -524,6 +524,72 @@
             display: block;
         }
 
+        /* ===== PASSWORD MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-box h3 {
+            color: #dc3545;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .modal-box p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .modal-box .form-control {
+            margin-bottom: 1rem;
+        }
+
+        .modal-box .btn-group {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .modal-box .btn-group .btn {
+            flex: 1;
+        }
+
         /* ===== RESPONSIVE ===== */
         @media (max-width: 1024px) {
             .grid {
@@ -593,7 +659,8 @@
             .btn-group,
             .config-section,
             .quick-actions,
-            .last-saved {
+            .last-saved,
+            .modal-overlay {
                 display: none !important;
             }
 
@@ -619,6 +686,20 @@
     </style>
 </head>
 <body>
+
+    <!-- ===== PASSWORD MODAL ===== -->
+    <div class="modal-overlay" id="passwordModal">
+        <div class="modal-box">
+            <h3>🔐 Confirmar eliminación</h3>
+            <p>Ingresá la contraseña para continuar con la eliminación.</p>
+            <input type="password" class="form-control" id="passwordInput" placeholder="Contraseña" />
+            <div style="color: #dc3545; font-size: 0.9rem; margin-bottom: 0.5rem; display: none;" id="passwordError">Contraseña incorrecta</div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-outline" id="modalCancel">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="modalConfirm">Confirmar</button>
+            </div>
+        </div>
+    </div>
 
     <!-- ===== HEADER ===== -->
     <header class="header">
@@ -862,6 +943,8 @@
             PRODUCTS: ['Helix x 1', 'Helix x 4', 'Helix x 20', 'Rimula x 1', 'Rimula x 4', 'Rimula x 20', 'Otros lubricantes']
         };
 
+        const PASSWORD = 'petaplaya2026';
+
         // ============================================================
         //  UTILIDADES
         // ============================================================
@@ -923,6 +1006,60 @@
             }
             return list;
         };
+
+        // ============================================================
+        //  PASSWORD MODAL (CORREGIDO)
+        // ============================================================
+        let pendingDeleteAction = null;
+
+        function showPasswordModal(action) {
+            pendingDeleteAction = action;
+            $('passwordModal').classList.add('active');
+            $('passwordInput').value = '';
+            $('passwordInput').focus();
+            $('passwordError').style.display = 'none';
+        }
+
+        function hidePasswordModal() {
+            $('passwordModal').classList.remove('active');
+            pendingDeleteAction = null;  // limpiamos sin ejecutar
+        }
+
+        function verifyPassword() {
+            const input = $('passwordInput').value;
+            if (input === PASSWORD) {
+                // Guardamos la acción y cerramos el modal ANTES de ejecutar
+                const action = pendingDeleteAction;
+                pendingDeleteAction = null;
+                $('passwordModal').classList.remove('active');
+                if (action) {
+                    action();  // ejecutamos la acción (borrar)
+                }
+            } else {
+                $('passwordError').style.display = 'block';
+                $('passwordInput').value = '';
+                $('passwordInput').focus();
+            }
+        }
+
+        // Eventos del modal
+        $('modalConfirm').addEventListener('click', verifyPassword);
+        $('modalCancel').addEventListener('click', hidePasswordModal);
+
+        $('passwordInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                verifyPassword();
+            }
+            if (e.key === 'Escape') {
+                hidePasswordModal();
+            }
+        });
+
+        // Click fuera del modal para cerrar (sin ejecutar)
+        $('passwordModal').addEventListener('click', e => {
+            if (e.target === $('passwordModal')) hidePasswordModal();
+        });
 
         // ============================================================
         //  RENDER: SELECTS
@@ -1046,7 +1183,7 @@
                     <td>${pill(r.lubricante)}</td>
                     <td>${escapeHtml(r.producto || '-')}</td>
                     <td>${escapeHtml(r.observaciones || '')}</td>
-                    <td><button class="btn btn-danger btn-sm" onclick="deleteRecord('${r.id}')">✕</button></td>
+                    <td><button class="btn btn-danger btn-sm" onclick="deleteRecord('${escapeAttr(r.id)}')">✕</button></td>
                 </tr>`
             ).join('');
         }
@@ -1058,21 +1195,30 @@
         }
 
         // ============================================================
-        //  CRUD OPERATIONS
+        //  CRUD OPERATIONS (con contraseña)
         // ============================================================
         window.deleteRecord = function(id) {
-            if (!confirm('¿Borrar este registro?')) return;
-            const records = getRecords().filter(r => r.id !== id);
-            saveRecords(records);
-            render();
+            showPasswordModal(() => {
+                let records = getRecords();
+                records = records.filter(r => r.id !== id);
+                saveRecords(records);
+                render();
+            });
         };
 
         window.removeExpert = function(name) {
             const records = getRecords();
             const hasRecords = records.some(r => r.colaborador === name);
-            if (hasRecords && !confirm(`Este experto tiene ${records.filter(r => r.colaborador === name).length} registros. ¿Eliminarlo de la lista? Los registros se mantienen.`)) {
+            if (hasRecords) {
+                showPasswordModal(() => {
+                    const experts = getExperts().filter(e => e !== name);
+                    setJSON(STORAGE.EXPERTS, experts);
+                    renderSelects();
+                    render();
+                });
                 return;
             }
+            // Si no tiene registros, borrar directamente (no necesita contraseña)
             const experts = getExperts().filter(e => e !== name);
             setJSON(STORAGE.EXPERTS, experts);
             renderSelects();
@@ -1082,9 +1228,16 @@
         window.removeProduct = function(name) {
             const records = getRecords();
             const hasRecords = records.some(r => r.producto === name);
-            if (hasRecords && !confirm(`Este producto tiene ${records.filter(r => r.producto === name).length} registros. ¿Eliminarlo de la lista? Los registros se mantienen.`)) {
+            if (hasRecords) {
+                showPasswordModal(() => {
+                    const products = getProducts().filter(p => p !== name);
+                    setJSON(STORAGE.PRODUCTS, products);
+                    renderSelects();
+                    render();
+                });
                 return;
             }
+            // Si no tiene registros, borrar directamente
             const products = getProducts().filter(p => p !== name);
             setJSON(STORAGE.PRODUCTS, products);
             renderSelects();
@@ -1292,11 +1445,18 @@
         // Print
         $('printReport').addEventListener('click', () => window.print());
 
-        // Delete all
+        // Delete all (con contraseña)
         $('deleteAll').addEventListener('click', () => {
-            if (!confirm('¿Seguro que querés borrar TODOS los registros guardados?')) return;
-            localStorage.removeItem(STORAGE.RECORDS);
-            render();
+            const records = getRecords();
+            if (records.length === 0) {
+                alert('No hay registros para borrar.');
+                return;
+            }
+            showPasswordModal(() => {
+                // Borramos todos los registros
+                saveRecords([]);
+                render();
+            });
         });
 
         // ============================================================
